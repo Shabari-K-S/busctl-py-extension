@@ -31,13 +31,13 @@ echo 'export PATH="$HOME/bin:$PATH"' >> ~/.bashrc
 
 ```bash
 # Save the bash aliases file
-# Copy the bash script content and save as ~/.busctl-aliases.sh
+# Copy the bash script content and save as ~/.busctl-aliases-env
 
 # Add to .bashrc to load on every shell
-echo 'source ~/.busctl-aliases.sh' >> ~/.bashrc
+echo 'source ~/.busctl-aliases-env' >> ~/.bashrc
 
 # Or source it now for current session
-source ~/.busctl-aliases.sh
+source ~/.busctl-aliases-env
 ```
 
 ### 3. Verify Installation
