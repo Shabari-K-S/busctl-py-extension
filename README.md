@@ -97,13 +97,13 @@ bwatch com.ami.Examples.Counter com.ami.Examples.Counter Value 1
 
 ```bash
 # Find all services matching pattern
-bfind ami
+bfind freedesktop
 
 # List all methods
-bmethods com.ami.Examples.Counter
+bmethods com.service.Examples.Counter
 
 # Get all properties
-bgetall com.ami.Examples.Counter com.ami.Examples.Counter
+bgetall com.service.Examples.Counter com.ami.Examples.Counter
 
 # Monitor bus activity
 bmon org.freedesktop.DBus
@@ -135,7 +135,7 @@ export BUSCTL_PY="/path/to/busctl.py"
 
 ### All Commands Auto-Generate Paths
 No need to manually specify object paths - they're generated from service names:
-- `com.ami.Examples.Counter` → `/com/ami/Examples/Counter`
+- `com.service.Examples.Counter` → `/com/service/Examples/Counter`
 
 ### Supports All busctl Flags
 ```bash
