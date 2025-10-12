@@ -1,0 +1,462 @@
+#!/bin/bash
+# Bash aliases that call the Python busctl.py script
+# Source this file: source busctl-aliases.sh
+# Make sure busctl.py is installed in your PATH
+
+# ============================================
+# Configuration
+# ============================================
+
+# Path to Python script (adjust if needed)
+BUSCTL_PY="${BUSCTL_PY:-busctl.py}"
+
+# Enable verbose mode
+export BUSCTL_VERBOSE=${BUSCTL_VERBOSE:-0}
+
+# ============================================
+# Utility Functions
+# ============================================
+
+_busctl_py() {
+    python3 "$BUSCTL_PY" "$@"
+}
+
+bverbose() {
+    export BUSCTL_VERBOSE=1
+    echo "Verbose mode enabled"
+}
+
+bquiet() {
+    export BUSCTL_VERBOSE=0
+    echo "Verbose mode disabled"
+}
+
+# ============================================
+# List Commands
+# ============================================
+
+alias bls='_busctl_py list'
+alias blsu='_busctl_py --user list'
+alias blsa='_busctl_py list --acquired'
+alias blsau='_busctl_py --user list --acquired'
+alias blsun='_busctl_py list --unique'
+alias blsuun='_busctl_py --user list --unique'
+alias blsact='_busctl_py list --activatable'
+alias blsm='_busctl_py list --show-machine'
+alias blsf='_busctl_py list --full'
+
+# ============================================
+# Introspect
+# ============================================
+
+bi() {
+    _busctl_py introspect "$@"
+}
+
+biu() {
+    _busctl_py --user introspect "$@"
+}
+
+biq() {
+    _busctl_py introspect "$@"
+}
+
+biqu() {
+    _busctl_py --user introspect "$@"
+}
+
+bix() {
+    _busctl_py introspect "$@" --xml-interface
+}
+
+bixu() {
+    _busctl_py --user introspect "$@" --xml-interface
+}
+
+# ============================================
+# Tree
+# ============================================
+
+bt() {
+    _busctl_py tree "$@"
+}
+
+btu() {
+    _busctl_py --user tree "$@"
+}
+
+btl() {
+    _busctl_py tree "$@" --list
+}
+
+btlu() {
+    _busctl_py --user tree "$@" --list
+}
+
+# ============================================
+# Status
+# ============================================
+
+bst() {
+    _busctl_py status "$@"
+}
+
+bstu() {
+    _busctl_py --user status "$@"
+}
+
+# ============================================
+# Monitor
+# ============================================
+
+bmon() {
+    _busctl_py monitor "$@"
+}
+
+bmonu() {
+    _busctl_py --user monitor "$@"
+}
+
+bmonm() {
+    if [ -z "$1" ]; then
+        echo "Usage: bmonm <match-expression> [service...]"
+        return 1
+    fi
+    _busctl_py monitor --match="$1" "${@:2}"
+}
+
+# ============================================
+# Capture
+# ============================================
+
+bcap() {
+    _busctl_py capture "$@"
+}
+
+bcapu() {
+    _busctl_py --user capture "$@"
+}
+
+bcaps() {
+    if [ -z "$1" ]; then
+        echo "Usage: bcaps <size> [service...]"
+        return 1
+    fi
+    _busctl_py capture --size="$1" "${@:2}"
+}
+
+# ============================================
+# Call Method
+# ============================================
+
+bcall() {
+    _busctl_py call "$@"
+}
+
+bcallu() {
+    _busctl_py --user call "$@"
+}
+
+bcalln() {
+    _busctl_py call "$@" --expect-reply=no
+}
+
+bcallnu() {
+    _busctl_py --user call "$@" --expect-reply=no
+}
+
+bcallt() {
+    if [ -z "$1" ]; then
+        echo "Usage: bcallt <timeout> <service> <interface> <method> [args...]"
+        return 1
+    fi
+    local timeout="$1"
+    shift
+    _busctl_py call "$@" --timeout="$timeout"
+}
+
+bcallq() {
+    _busctl_py call "$@" --quiet
+}
+
+bcallv() {
+    _busctl_py --verbose call "$@"
+}
+
+# ============================================
+# Properties
+# ============================================
+
+bget() {
+    _busctl_py get "$@"
+}
+
+bgetu() {
+    _busctl_py --user get "$@"
+}
+
+bgetv() {
+    _busctl_py --verbose get "$@"
+}
+
+bgetj() {
+    _busctl_py get "$@" --json=pretty
+}
+
+bset() {
+    _busctl_py set "$@"
+}
+
+bsetu() {
+    _busctl_py --user set "$@"
+}
+
+bgetall() {
+    _busctl_py getall "$@"
+}
+
+bgetallu() {
+    _busctl_py --user getall "$@"
+}
+
+# ============================================
+# Emit Signal
+# ============================================
+
+bemit() {
+    _busctl_py emit "$@"
+}
+
+bemitu() {
+    _busctl_py --user emit "$@"
+}
+
+# ============================================
+# Helper Functions
+# ============================================
+
+bmethods() {
+    _busctl_py methods "$@"
+}
+
+bmethodsu() {
+    _busctl_py --user methods "$@"
+}
+
+bprops() {
+    _busctl_py properties "$@"
+}
+
+bpropsu() {
+    _busctl_py --user properties "$@"
+}
+
+bsignals() {
+    _busctl_py signals "$@"
+}
+
+bsignalsu() {
+    _busctl_py --user signals "$@"
+}
+
+bfind() {
+    _busctl_py find "$@"
+}
+
+bpaths() {
+    _busctl_py tree "$@" --list
+}
+
+bpathsu() {
+    _busctl_py --user tree "$@" --list
+}
+
+bexplore() {
+    _busctl_py explore "$@"
+}
+
+bexploreu() {
+    _busctl_py --user explore "$@"
+}
+
+bwatch() {
+    _busctl_py watch "$@"
+}
+
+bwatchu() {
+    _busctl_py --user watch "$@"
+}
+
+bbatch() {
+    _busctl_py batch "$@"
+}
+
+ball() {
+    _busctl_py all
+}
+
+bwell() {
+    _busctl_py well
+}
+
+bcheck() {
+    _busctl_py check "$@"
+}
+
+# ============================================
+# Help
+# ============================================
+
+bhelp() {
+    cat << 'EOF'
+Python-Based busctl Aliases - Complete D-Bus Management
+
+CONFIGURATION:
+  bverbose         Enable verbose mode globally
+  bquiet           Disable verbose mode
+  BUSCTL_VERBOSE   Environment variable (0 or 1)
+
+LIST SERVICES:
+  bls              List all system bus services
+  blsu             List all user bus services
+  blsa             List acquired system bus services (well-known names)
+  blsau            List acquired user bus services
+  blsun            List unique names only
+  blsuun           List user bus unique names
+  blsact           List activatable services
+  blsm             List with machine column
+  blsf             List full (no ellipsis)
+
+INTROSPECT:
+  bi <service> [path] [interface]
+                   Introspect with auto-path or custom path
+  biu              Introspect user bus
+  biq <service>    Quick introspect with auto-path
+  biqu             Quick introspect user bus
+  bix              Introspect with XML output
+  bixu             Introspect user bus with XML
+
+TREE VIEW:
+  bt [service]     Show service tree
+  btu              Show user bus service tree
+  btl              Show service tree (list format)
+  btlu             Show user bus tree (list)
+
+STATUS:
+  bst <service>    Show service status
+  bstu             User bus service status
+
+MONITOR:
+  bmon [service...]
+                   Monitor bus messages
+  bmonu            Monitor user bus
+  bmonm <match> [service...]
+                   Monitor with match expression
+
+CAPTURE:
+  bcap [service...]
+                   Capture to pcap format
+  bcapu            Capture user bus
+  bcaps <size> [service...]
+                   Capture with size limit
+
+CALL METHODS:
+  bcall <service> <interface> <method> [path] [signature] [args...]
+                   Call method with full flexibility
+  bcallu           Call on user bus
+  bcalln           Call without expecting reply
+  bcallnu          Call user bus without reply
+  bcallt <timeout> <service> <interface> <method> [args...]
+                   Call with custom timeout
+  bcallq           Call with quiet output
+  bcallv           Call with verbose output
+
+PROPERTIES:
+  bget <service> <interface> <property> [path]
+                   Get property value
+  bgetu            Get from user bus
+  bgetv            Get with verbose output
+  bgetj            Get with JSON pretty output
+  bset <service> <interface> <property> <signature> <value> [path]
+                   Set property value
+  bsetu            Set on user bus
+  bgetall <service> <interface> [path]
+                   Get all properties of an interface
+  bgetallu         Get all properties (user bus)
+
+SIGNALS:
+  bemit <path> <interface> <signal> [signature] [args...]
+                   Emit signal
+  bemitu           Emit on user bus
+
+HELPERS:
+  bmethods <service> [path]
+                   List all methods
+  bmethodsu        List methods (user bus)
+  bprops <service> [path]
+                   List all properties
+  bpropsu          List properties (user bus)
+  bsignals <service> [path]
+                   List all signals
+  bsignalsu        List signals (user bus)
+  bfind <pattern> [--system|--user|--both]
+                   Search services by pattern
+  bpaths <service> List all paths in service
+  bpathsu          List paths (user bus)
+  bexplore <service>
+                   Interactive service explorer
+  bexploreu        Explore user bus service
+
+ADVANCED:
+  bwatch <service> <interface> <property> [interval] [path]
+                   Watch property changes
+  bwatchu          Watch user bus property
+  bbatch <interface> <method> <service1> [service2...] [-- signature args...]
+                   Batch call method on multiple services
+  ball             Show all services (system + user)
+  bwell            Show all well-known names
+  bcheck <service> Check if service exists
+
+EXAMPLES:
+  # Basic usage
+  biq com.ami.Examples
+  bmethods com.ami.Examples.Counter
+  bprops com.ami.Examples.Counter
+
+  # Method calls
+  bcall com.ami.Examples.Counter com.ami.Examples.Counter Increment
+  bcall com.ami.Examples.Counter com.ami.Examples.Counter SetValue i 42
+  bcallu org.example.Service org.example.Interface Method
+  bcalln org.example.Service org.example.Interface Notify
+  bcallt 5 org.example.Service org.example.Interface SlowMethod
+
+  # Properties
+  bget com.ami.Examples.Counter com.ami.Examples.Counter Value
+  bgetj org.example.Service org.example.Interface Status
+  bset com.ami.Examples.Counter com.ami.Examples.Counter Value i 100
+  bgetall com.ami.Examples.Counter com.ami.Examples.Counter
+
+  # Monitoring and watching
+  bmon org.freedesktop.DBus
+  bmonm "type='signal'" org.freedesktop.DBus
+  bwatch com.ami.Examples.Counter com.ami.Examples.Counter Value 2
+
+  # Searching and exploring
+  bfind ami --both
+  bexplore org.freedesktop.DBus
+  bcheck com.ami.Examples.Counter
+
+  # Batch operations
+  bbatch org.example.Interface GetStatus service1 service2 service3
+
+INSTALLATION:
+  1. Save the Python script as ~/bin/busctl.py
+  2. Make it executable: chmod +x ~/bin/busctl.py
+  3. Source this file: source busctl-aliases.sh
+     Or add to ~/.bashrc: source /path/to/busctl-aliases.sh
+
+EOF
+}
+
+echo "Python-based busctl aliases loaded! Type 'bhelp' for usage information."
+echo "Python script: $BUSCTL_PY"
