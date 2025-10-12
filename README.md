@@ -31,13 +31,13 @@ echo 'export PATH="$HOME/bin:$PATH"' >> ~/.bashrc
 
 ```bash
 # Save the bash aliases file
-# Copy the bash script content and save as ~/.busctl-aliases-env
+# Copy the bash script content and save as ~/busctl-aliases-env
 
 # Add to .bashrc to load on every shell
-echo 'source ~/.busctl-aliases-env' >> ~/.bashrc
+echo 'source ~/busctl-aliases-env' >> ~/.bashrc
 
 # Or source it now for current session
-source ~/.busctl-aliases-env
+source ~/busctl-aliases-env
 ```
 
 ### 3. Verify Installation
@@ -174,7 +174,7 @@ export PATH="$HOME/bin:$PATH"
 
 ### Python script not found
 
-Edit `~/.busctl-aliases.sh` and update the path:
+Edit `~/busctl-aliases-env` and update the path:
 ```bash
 BUSCTL_PY="/full/path/to/busctl.py"
 ```
@@ -183,7 +183,7 @@ BUSCTL_PY="/full/path/to/busctl.py"
 
 ```bash
 # Re-source the aliases file
-source ~/.busctl-aliases.sh
+source ~/busctl-aliases-env
 
 # Check if aliases are loaded
 alias | grep ^b
@@ -210,7 +210,7 @@ rm ~/bin/busctl.py
 # Edit ~/.bashrc and remove the source line
 
 # Remove aliases file
-rm ~/.busctl-aliases.sh
+rm ~/busctl-aliases-env
 ```
 
 ## Tips
@@ -219,7 +219,7 @@ rm ~/.busctl-aliases.sh
 
 2. **Verbose Mode**: Enable verbose mode when debugging to see actual busctl commands being executed.
 
-3. **Custom Aliases**: Feel free to add your own aliases to `~/.busctl-aliases.sh` for frequently used operations.
+3. **Custom Aliases**: Feel free to add your own aliases to `~/busctl-aliases-env` for frequently used operations.
 
 4. **Scripting**: Use `busctl.py` directly in scripts for better error handling and output parsing.
 
