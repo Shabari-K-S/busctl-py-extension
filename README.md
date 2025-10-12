@@ -78,19 +78,19 @@ source busctl-aliases.sh
 bls
 
 # Explore a service
-bexplore com.ami.Examples.Counter
+bexplore com.services.Examples.Counter
 
 # Call a method
-bcall com.ami.Examples.Counter com.ami.Examples.Counter Increment
+bcall com.services.Examples.Counter com.services.Examples.Counter Increment
 
 # Get a property
-bget com.ami.Examples.Counter com.ami.Examples.Counter Value
+bget com.services.Examples.Counter com.services.Examples.Counter Value
 
 # Set a property
-bset com.ami.Examples.Counter com.ami.Examples.Counter Value i 100
+bset com.services.Examples.Counter com.services.Examples.Counter Value i 100
 
 # Watch property changes
-bwatch com.ami.Examples.Counter com.ami.Examples.Counter Value 1
+bwatch com.services.Examples.Counter com.services.Examples.Counter Value 1
 ```
 
 ### Advanced Examples
@@ -103,7 +103,7 @@ bfind freedesktop
 bmethods com.service.Examples.Counter
 
 # Get all properties
-bgetall com.service.Examples.Counter com.ami.Examples.Counter
+bgetall com.service.Examples.Counter com.services.Examples.Counter
 
 # Monitor bus activity
 bmon org.freedesktop.DBus
